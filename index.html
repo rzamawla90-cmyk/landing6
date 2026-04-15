@@ -16,14 +16,14 @@
   font-family:'Poppins', sans-serif;
 }
 
-/* BACKGROUND PASTEL */
+/* BACKGROUND */
 body{
   background: linear-gradient(135deg, #ffd6e0, #e0c3fc, #c2e9fb);
   color:#444;
   display:flex;
   flex-direction:column;
   min-height:100vh;
-  overflow:hidden;
+  overflow-x:hidden;
 }
 
 /* CONTAINER */
@@ -80,13 +80,13 @@ body{
   box-shadow:0 5px 15px rgba(255,158,203,0.6);
 }
 
-/* GRID */
+/* GRID RESPONSIVE */
 .grid{
   margin-top:50px;
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
   gap:20px;
-  max-width:600px;
+  max-width:700px;
   margin-left:auto;
   margin-right:auto;
 }
@@ -96,7 +96,7 @@ body{
   background:rgba(255,255,255,0.5);
   backdrop-filter:blur(10px);
   border-radius:20px;
-  padding:25px;
+  padding:20px;
   text-decoration:none;
   color:#444;
   transition:0.3s;
@@ -122,12 +122,13 @@ body{
   color:#888;
 }
 
-/* HEART ANIMATION */
+/* HEART */
 .heart{
   position:absolute;
   color:#ff9ecb;
   font-size:18px;
   animation:floatUp linear infinite;
+  pointer-events:none;
 }
 
 @keyframes floatUp{
@@ -148,15 +149,51 @@ footer{
   color:#888;
 }
 
-/* RESPONSIVE */
+/* TABLET */
 @media(max-width:768px){
-  .grid{
-    grid-template-columns:1fr;
-    max-width:300px;
+  .container{
+    padding:40px 15px;
   }
 
   .hero h1{
     font-size:22px;
+  }
+
+  .hero p{
+    font-size:13px;
+  }
+
+  .logo{
+    width:70px;
+    height:70px;
+  }
+}
+
+/* HP */
+@media(max-width:480px){
+  .container{
+    padding:30px 12px;
+  }
+
+  .hero h1{
+    font-size:20px;
+  }
+
+  .cta{
+    padding:10px 20px;
+    font-size:14px;
+  }
+
+  .card{
+    padding:18px;
+  }
+
+  .card h3{
+    font-size:14px;
+  }
+
+  .card p{
+    font-size:11px;
   }
 }
 </style>
@@ -166,37 +203,37 @@ footer{
 
 <div class="container">
 
-<div class="logo" data-aos="zoom-in">
-  <img src="Prt.png">
-</div>
+  <div class="logo" data-aos="zoom-in">
+    <img src="Prt.png">
+  </div>
 
-<div class="hero" data-aos="fade-up">
-  <h1>Cute & Aesthetic Space</h1>
-  <p>Soft • Pretty • Lovely</p>
-  <a href="#" class="cta">Explore</a>
-</div>
+  <div class="hero" data-aos="fade-up">
+    <h1>Cute & Aesthetic Space</h1>
+    <p>Soft • Pretty • Lovely</p>
+    <a href="#" class="cta">Explore</a>
+  </div>
 
-<div class="grid">
+  <div class="grid">
 
-  <a href="#" class="card" data-aos="fade-up">
-    <i class="fa-brands fa-instagram"></i>
-    <h3>Instagram</h3>
-    <p>Daily aesthetic content</p>
-  </a>
+    <a href="#" class="card" data-aos="fade-up">
+      <i class="fa-brands fa-instagram"></i>
+      <h3>Instagram</h3>
+      <p>Daily aesthetic content</p>
+    </a>
 
-  <a href="#" class="card" data-aos="fade-up" data-aos-delay="100">
-    <i class="fa-brands fa-tiktok"></i>
-    <h3>TikTok</h3>
-    <p>Fun & cute videos</p>
-  </a>
+    <a href="#" class="card" data-aos="fade-up" data-aos-delay="100">
+      <i class="fa-brands fa-tiktok"></i>
+      <h3>TikTok</h3>
+      <p>Fun & cute videos</p>
+    </a>
 
-  <a href="#" class="card" data-aos="fade-up" data-aos-delay="200">
-    <i class="fa-solid fa-bag-shopping"></i>
-    <h3>Shopee</h3>
-    <p>Shop cute items</p>
-  </a>
+    <a href="#" class="card" data-aos="fade-up" data-aos-delay="200">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <h3>Shopee</h3>
+      <p>Shop cute items</p>
+    </a>
 
-</div>
+  </div>
 
 </div>
 
@@ -213,7 +250,11 @@ AOS.init({
 </script>
 
 <script>
-for(let i=0;i<30;i++){
+// OPTIMASI HEART (lebih ringan di HP)
+const isMobile = window.innerWidth < 500;
+const total = isMobile ? 15 : 30;
+
+for(let i=0;i<total;i++){
   const h=document.createElement("div");
   h.className="heart";
   h.innerHTML="❤";
